@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Nunito', 'Inter', system-ui, sans-serif;
+    color: #2C3E50;
+  }
+
+  body {
+    @apply bg-crema-50 antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-terracota-500;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-terracota-500 px-6 py-3 font-bold text-white shadow-md transition hover:bg-terracota-600 focus-visible:ring-2 focus-visible:ring-terracota-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-terracota-500 px-6 py-3 font-bold text-terracota-500 transition hover:bg-terracota-50 focus-visible:ring-2 focus-visible:ring-terracota-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold text-carbon transition hover:bg-crema-100 focus-visible:ring-2 focus-visible:ring-terracota-500;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-carbon placeholder-gray-400 shadow-sm transition focus:border-terracota-400 focus:outline-none focus:ring-2 focus:ring-terracota-400/30;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-semibold text-carbon;
+  }
+
+  .badge-lost {
+    @apply inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-red-700;
+  }
+
+  .badge-home {
+    @apply inline-flex items-center gap-1 rounded-full bg-verde-100 px-2.5 py-0.5 text-xs font-bold text-verde-700;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: 'Nunito', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+}
