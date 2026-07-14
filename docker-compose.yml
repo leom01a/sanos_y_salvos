@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+        VITE_IA_URL: ${VITE_IA_URL}
+        VITE_SUPABASE_PETS_URL: ${VITE_SUPABASE_PETS_URL}
+        VITE_SUPABASE_PETS_ANON_KEY: ${VITE_SUPABASE_PETS_ANON_KEY}
+        VITE_SUPABASE_VETS_URL: ${VITE_SUPABASE_VETS_URL}
+        VITE_SUPABASE_VETS_ANON_KEY: ${VITE_SUPABASE_VETS_ANON_KEY}
+    restart: unless-stopped
+    ports:
+      - "80:80"
